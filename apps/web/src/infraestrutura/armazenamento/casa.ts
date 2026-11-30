@@ -27,6 +27,7 @@ import {
 } from "@ee/core";
 import { criarArmazenamentoSeguro } from "@/infraestrutura/armazenamento/armazenamento-local";
 import { dadosSalvaveis, lerCasaNaHidratacao } from "@/infraestrutura/armazenamento/hidratacao";
+import { apagarMissoes } from "@/infraestrutura/armazenamento/missoes-chave";
 import { novoId } from "@/infraestrutura/identificador";
 import { apagarDadosGuardadosOffline } from "@/infraestrutura/offline/servico";
 
@@ -226,6 +227,8 @@ export const useCasa = create<EstadoDaCasa>()(
         armazenamento.liberarGravacao();
         // As cópias de /dados do modo sem internet dizem o estado da cidade: saem junto (HIS-301).
         apagarDadosGuardadosOffline();
+        // As missões da semana ficam numa chave própria: saem junto.
+        apagarMissoes();
       },
       dispensarAvisoDaCasaSalva: () => set({ avisoDaCasaSalva: undefined }),
       trocarPelaCasaDaConta: (bruto) => {

@@ -9,7 +9,8 @@
     "./tarifa-social": "./src/tarifa-social.ts",
     "./conta-alta": "./src/conta-alta.ts",
     "./meta": "./src/meta.ts",
-    "./reconhecer": "./src/reconhecer.ts"
+    "./reconhecer": "./src/reconhecer.ts",
+    "./missoes": "./src/missoes.ts"
   },
   "scripts": {
     "test": "vitest run",

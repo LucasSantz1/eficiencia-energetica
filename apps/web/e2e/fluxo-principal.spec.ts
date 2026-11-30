@@ -172,8 +172,10 @@ test("fluxo principal: cadastro → acompanhamento → cômodos → dicas → mi
     await expect(page).toHaveURL(/\/casa\/dicas$/);
     await expect(page.getByText("Dicas e plano de economia")).toBeVisible();
     await transicoes(1, "aba Dicas");
-    await page.locator('main button[role="checkbox"]').first().click();
-    await expect(page.locator('main button[role="checkbox"]').first()).toHaveAttribute("aria-checked", "true");
+    // "Vou fazer" é o botão do plano; as Missões da semana, no topo, também são caixas de marcar.
+    await page.getByRole("checkbox", { name: "Vou fazer" }).first().click();
+    await expect(page.getByRole("checkbox", { name: "No meu plano" })).toHaveCount(1);
+    await expect(page.getByRole("checkbox", { name: "No meu plano" })).toHaveAttribute("aria-checked", "true");
     expect((await casaSalva(page))?.state.plano).toHaveLength(1);
     await fotografar("dicas-com-plano");
   });
