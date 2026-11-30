@@ -34,7 +34,7 @@ const RESTRICOES_COMUNS = [
   { regex: "^/", message: "Sem caminho absoluto no import: use @/ (HIS-002, S1-e)." },
   { regex: "[?#]", message: "Sem sufixo ? ou # no import (HIS-002, S1-e)." },
   // Entradas próprias do core, para regra que só uma rota usa (ADR-001 revisto na HIS-103b): a lista fica aqui.
-  { regex: "^@ee/(?!core(/tarifa-social|/meta|/reconhecer|/conta-alta)?$)", message: "Do monorepo, só o pacote @ee/core inteiro, @ee/core/tarifa-social, @ee/core/meta, @ee/core/reconhecer ou @ee/core/conta-alta, sem caminho interno (ADR-001)." },
+  { regex: "^@ee/(?!core(/tarifa-social|/meta|/reconhecer|/conta-alta|/missoes)?$)", message: "Do monorepo, só o pacote @ee/core inteiro, @ee/core/tarifa-social, @ee/core/meta, @ee/core/reconhecer, @ee/core/conta-alta ou @ee/core/missoes, sem caminho interno (ADR-001)." },
 ];
 
 /**

@@ -14,6 +14,7 @@ import { IconeComFundo } from "@/ui/Icone";
 import { IgnorarFalha } from "@/ui/IgnorarFalha";
 import { ValorAnimado } from "@/ui/Movimento";
 import { Pilulas } from "@/ui/Pilulas";
+import { MissoesDaSemana } from "./MissoesDaSemana";
 
 // O cartão da opinião só baixa quando aparece (ADR-009).
 const OpiniaoDasDicas = lazy(() => import("./OpiniaoDasDicas").then((m) => ({ default: m.OpiniaoDasDicas })));
@@ -79,6 +80,9 @@ export function TelaDicas() {
       </section>
 
       <div className="lg:col-start-1 lg:row-span-2 lg:row-start-3">
+        {/* Missões da semana (27/11): no topo da lista, na mesma coluna, para a grade do computador não mudar. */}
+        <MissoesDaSemana />
+
         {simulaveis.length > 0 && (
           <>
             <div className="mt-8 lg:mt-6">
