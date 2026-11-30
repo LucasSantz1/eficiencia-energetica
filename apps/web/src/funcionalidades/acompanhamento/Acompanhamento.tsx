@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Gauge, Pencil, Plus, Receipt } from "lucide-react";
+import { ChevronDown, ChevronRight, Gauge, Pencil, Plus, Receipt } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -22,6 +22,7 @@ import {
   contaPareceAlta,
 } from "@ee/core";
 import { useCasa } from "@/aplicacao/casa";
+import { useLerContaDaFoto } from "@/aplicacao/ler-conta";
 import { contarUso } from "@/aplicacao/uso";
 import { Aviso } from "@/ui/Aviso";
 import { Barras } from "@/ui/Barras";
@@ -29,6 +30,7 @@ import { Botao } from "@/ui/Botao";
 import { Campo } from "@/ui/Campo";
 import { TITULO_CONFERE } from "@/ui/campos/mensagens";
 import { CamposDaConta } from "@/ui/conta/CamposDaConta";
+import { ExemploDeConta } from "@/ui/conta/ExemploDeConta";
 import { useCamposDaConta } from "@/ui/conta/useCamposDaConta";
 import { Entrada } from "@/ui/Entrada";
 import { focarPrimeiroErro } from "@/ui/foco";
@@ -104,6 +106,7 @@ function Contas({ estimativaKwhMes }: { estimativaKwhMes: number }) {
   const [editando, setEditando] = useState<ContaEmEdicao>();
   // No acompanhamento a conta zerada vale (casa fechada, Tarifa Social): faixa `…Acompanhamento` do limites.ts.
   const camposDaConta = useCamposDaConta({ uso: "acompanhamento", beneficio, ids: { kwh: "conta-kwh-m", valor: "conta-valor-m" }, inicial: editando?.inicial, chave: editando?.sessao });
+  const lerFoto = useLerContaDaFoto();
   const historico = historicoContas(contas);
   const ultimas = historico.slice(-12);
 
@@ -230,7 +233,22 @@ function Contas({ estimativaKwhMes }: { estimativaKwhMes: number }) {
             <Campo rotulo="Mês da conta" id="conta-mes" ajuda="O mês de referência que aparece na conta.">
               <input id="conta-mes" type="month" value={editando.competencia} max={competenciaAtual()} onChange={(e) => setEditando({ ...editando, competencia: e.target.value })} className="min-h-12 w-full rounded-[var(--radius-controle)] border-2 border-linha bg-papel px-4 text-lg font-bold" />
             </Campo>
-            <CamposDaConta className="space-y-5" campos={camposDaConta} textos={{ consumo: "Consumo", ajudaDoConsumo: "“Consumo (kWh)” ou “kWh faturado”.", valor: "Valor total" }} />
+            <details className="group">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-bold text-energia [&::-webkit-details-marker]:hidden">
+                Onde acho esses números? <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
+              </summary>
+              <ExemploDeConta className="mt-3" comMes />
+            </details>
+            <CamposDaConta
+              className="space-y-5"
+              campos={camposDaConta}
+              textos={{ consumo: "Consumo", ajudaDoConsumo: "“Consumo (kWh)” ou “kWh faturado”.", valor: "Valor total" }}
+              lerFoto={lerFoto}
+              // O mês achado na foto só entra se não for do futuro (o campo também não deixa).
+              aoAcharMes={(competencia) => {
+                if (competencia <= competenciaAtual()) setEditando((atual) => atual && { ...atual, competencia });
+              }}
+            />
           </form>
         )}
       </Folha>
