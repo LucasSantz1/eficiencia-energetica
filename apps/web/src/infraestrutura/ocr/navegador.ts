@@ -14,7 +14,19 @@ export type EtapaDaLeitura = "baixando" | "lendo";
 export const TAMANHO_MAXIMO_DA_FOTO = 20 * 1024 * 1024;
 /** O lado maior da foto é reduzido a isto: lê tão bem quanto a foto cheia e muito mais rápido em celular simples. */
 const LADO_MAXIMO = 2000;
-const PASTA = "/ocr";
+/**
+ * A versão do tesseract.js no package.json do site: o build copia o motor para public/ocr/<versão>/ (copiar-ocr.mjs).
+ * Pasta com a versão no nome: a cópia guardada no celular e o português do IndexedDB trocam junto com o pacote.
+ */
+export const VERSAO_DO_MOTOR = "7.0.0";
+const PASTA = `/ocr/${VERSAO_DO_MOTOR}`;
+
+/** A foto é grande demais ou não é uma imagem que o navegador abre: a pessoa precisa de outra foto, não de internet. */
+export class FotoQueNaoAbre extends Error {
+  constructor() {
+    super("foto-que-nao-abre");
+  }
+}
 
 export function podeLerFoto(): boolean {
   return typeof window !== "undefined" && typeof WebAssembly === "object" && typeof Worker === "function" && typeof createImageBitmap === "function";
@@ -33,9 +45,11 @@ async function fotoReduzida(foto: Blob): Promise<HTMLCanvasElement> {
 }
 
 export async function lerTextoDaFoto(foto: Blob, aoProgredir: (etapa: EtapaDaLeitura, fracao: number) => void): Promise<string> {
-  if (foto.size > TAMANHO_MAXIMO_DA_FOTO) throw new Error("foto-grande");
+  if (foto.size > TAMANHO_MAXIMO_DA_FOTO || !foto.type.startsWith("image/")) throw new FotoQueNaoAbre();
   aoProgredir("baixando", 0);
-  const imagem = await fotoReduzida(foto);
+  const imagem = await fotoReduzida(foto).catch(() => {
+    throw new FotoQueNaoAbre();
+  });
   const { reconhecerTexto } = await import("./motor");
   return reconhecerTexto(imagem, PASTA, (status, fracao) => aoProgredir(status === "recognizing text" ? "lendo" : "baixando", fracao));
 }

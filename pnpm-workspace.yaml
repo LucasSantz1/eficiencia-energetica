@@ -4,3 +4,6 @@ packages:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+# O tesseract.js tem um postinstall só de propaganda (opencollective): fica recusado de propósito (revisão da seguranca, B1).
+ignoredBuiltDependencies:
+  - tesseract.js

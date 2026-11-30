@@ -51,8 +51,17 @@ test("foto sem números de conta: avisa e não muda os campos", async ({ page, c
   await expect(folha.getByRole("textbox", { name: "Consumo" })).toHaveValue("");
 });
 
+test("arquivo que não é foto: pede outra foto (não fala de internet)", async ({ page, context }) => {
+  await semearCasa(context, lerFixture("casa-v2.json"));
+  await page.goto("/casa");
+  await page.getByRole("button", { name: /Anotar (outra )?conta/ }).first().click();
+  const folha = page.getByRole("dialog", { name: "Anotar conta de luz" });
+  await folha.locator('input[type="file"]').setInputFiles({ name: "conta.txt", mimeType: "text/plain", buffer: Buffer.from("Consumo 168 kWh") });
+  await expect(folha.getByRole("status").filter({ hasText: "Não deu para abrir esta foto" })).toBeVisible();
+});
+
 test("o motor da leitura tem CSP própria com WebAssembly, e as páginas continuam sem", async ({ request }) => {
-  const doMotor = (await request.get("/ocr/worker.min.js")).headers()["content-security-policy"] ?? "";
+  const doMotor = (await request.get("/ocr/7.0.0/worker.min.js")).headers()["content-security-policy"] ?? "";
   expect(doMotor).toContain("'wasm-unsafe-eval'");
   expect(doMotor).not.toContain("'unsafe-eval'");
   expect(doMotor).not.toContain("'unsafe-inline'");
