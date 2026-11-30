@@ -128,6 +128,7 @@ const ABRIR: Record<string, Abrir> = {
   "/casa/ajustes · com casa": comTitulo("/casa/ajustes", "Minha casa", true),
   "/casa/antes-de-comprar · com casa": comTitulo("/casa/antes-de-comprar", "Antes de comprar", true),
   "/casa/conta-alta · com casa": comTitulo("/casa/conta-alta", "Por que a conta veio alta?", true),
+  "/casa/cartaz · com casa": comTitulo("/casa/cartaz", "Cartaz para a geladeira", true),
   "/comecar · passo cidade": passoDoCadastro("cidade"),
   "/comecar · passo benefício": passoDoCadastro("benefício"),
   "/comecar · passo pessoas": passoDoCadastro("pessoas"),

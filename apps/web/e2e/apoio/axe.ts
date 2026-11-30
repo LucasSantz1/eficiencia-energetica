@@ -31,6 +31,7 @@ export const TELAS_AXE = [
   { pagina: "/casa/ajustes", estado: "com casa" },
   { pagina: "/casa/antes-de-comprar", estado: "com casa" },
   { pagina: "/casa/conta-alta", estado: "com casa" },
+  { pagina: "/casa/cartaz", estado: "com casa" },
   { pagina: "/comecar", estado: "passo cidade" },
   { pagina: "/comecar", estado: "passo benefício" },
   { pagina: "/comecar", estado: "passo pessoas" },
