@@ -1,6 +1,7 @@
 "use client";
 
-import { Gauge, Pencil, Plus, Receipt } from "lucide-react";
+import { ChevronRight, Gauge, Pencil, Plus, Receipt } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   alertaDaLeitura,
@@ -18,6 +19,7 @@ import {
   type ContaReferencia,
   type LeituraRelogio,
   faixaDaEstimativa,
+  contaPareceAlta,
 } from "@ee/core";
 import { useCasa } from "@/aplicacao/casa";
 import { contarUso } from "@/aplicacao/uso";
@@ -67,7 +69,7 @@ export function Acompanhamento({ estimativaKwhMes }: { estimativaKwhMes: number 
       <h2 id="titulo-acompanhamento" className="text-[1.375rem] font-bold tracking-tight">
         Mês a mês
       </h2>
-      <p className="mt-1 max-w-[56ch] text-tinta-suave">Anote suas contas de luz ou o número do relógio de luz para ver como o consumo real se compara com a estimativa.</p>
+      <p className="mt-1 max-w-[56ch] text-tinta-suave">Anote as contas de luz e compare com a estimativa.</p>
       </div>
       <div className="mt-4 lg:mt-0 lg:shrink-0">
         <Pilulas
@@ -162,6 +164,7 @@ function Contas({ estimativaKwhMes }: { estimativaKwhMes: number }) {
             <Plus className="size-5" aria-hidden /> Anotar outra conta
           </Botao>
           <ComparacaoConta ultima={historico.at(-1)!} anterior={historico.at(-2)} estimativaKwhMes={estimativaKwhMes} />
+          <ConvitePorQueAlta ultima={historico.at(-1)!} anterior={historico.at(-2)} estimativaKwhMes={estimativaKwhMes} />
           </div>
         </div>
       )}
@@ -264,16 +267,16 @@ function ComparacaoConta({ ultima, anterior, estimativaKwhMes }: { ultima: Conta
   const frases: string[] = [];
   if (anterior) {
     const dif = ultima.kwh - anterior.kwh;
-    if (Math.abs(dif) >= 1) frases.push(`Em ${formatarCompetencia(ultima.competencia)} você gastou ${formatarKwh(Math.abs(dif))} ${dif > 0 ? "a mais" : "a menos"} que no mês anterior.`);
+    if (Math.abs(dif) >= 1) frases.push(`${formatarKwh(Math.abs(dif))} ${dif > 0 ? "a mais" : "a menos"} que no mês anterior.`);
   }
   if (ultima.kwh === 0) {
     // Comparar 0 kWh com a estimativa diria "o tempo de uso pode estar maior", e não é isso (qa, 25/11).
     frases.push("Esta conta veio sem consumo (0 kWh). Com a casa fechada, paga-se só o mínimo da ligação e as taxas, por isso ela fica fora da comparação com a estimativa.");
   } else if (estimativaKwhMes > 0) {
     const razao = ultima.kwh / estimativaKwhMes;
-    if (razao > 1.25) frases.push("A conta real está bem acima da estimativa: talvez algum aparelho fique ligado mais tempo do que o cadastrado. Vale revisar o tempo de uso do chuveiro e do ar-condicionado.");
-    else if (razao < 0.75) frases.push("A conta real está abaixo da estimativa: o tempo de uso de algum aparelho pode estar maior que o real.");
-    else frases.push("A estimativa está perto da conta real. Ótimo: as dicas estão calculadas com números confiáveis.");
+    if (razao > 1.25) frases.push("A conta veio bem acima da estimativa: algum aparelho pode ficar mais tempo ligado do que o cadastrado.");
+    else if (razao < 0.75) frases.push("A conta veio abaixo da estimativa: algum tempo de uso pode estar maior que o real.");
+    else frases.push("A estimativa está perto da conta real.");
   }
   if (frases.length === 0) return null;
   return (
@@ -435,5 +438,29 @@ function Relogio({ estimativaKwhDia }: { estimativaKwhDia: number }) {
         )}
       </Folha>
     </>
+  );
+}
+
+/**
+ * Entrada do "Por que a conta veio alta?" (27/11). Quando a última conta passou 15% da anterior ou 25% da estimativa, um
+ * cartão chama a atenção; senão, só um link discreto, para quem achou a conta alta por outro motivo.
+ */
+function ConvitePorQueAlta({ ultima, anterior, estimativaKwhMes }: { ultima: ContaMensal; anterior: ContaMensal | undefined; estimativaKwhMes: number }) {
+  const href = `/casa/conta-alta?conta=${encodeURIComponent(ultima.id)}`;
+  if (contaPareceAlta(ultima, anterior, estimativaKwhMes > 0 ? estimativaKwhMes : undefined)) {
+    return (
+      <Link href={href} className="mt-5 flex items-center gap-3 rounded-[var(--radius-cartao)] border-2 border-faisca/60 bg-faisca/10 p-4 transition-colors hover:bg-faisca/20">
+        <span className="flex-1">
+          <span className="block font-bold first-letter:uppercase">A conta de {formatarCompetencia(ultima.competencia)} veio mais alta</span>
+          <span className="block text-tinta-suave">Descubra o que pesou: bandeira, dias, consumo…</span>
+        </span>
+        <ChevronRight className="size-5 shrink-0" aria-hidden />
+      </Link>
+    );
+  }
+  return (
+    <Link href={href} className="mt-4 inline-flex min-h-11 items-center gap-1 font-bold text-energia underline underline-offset-4">
+      Achou a conta alta? Veja por quê
+    </Link>
   );
 }
