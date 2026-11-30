@@ -1,28 +1,43 @@
 "use client";
 
+import type { NumerosDaConta } from "@ee/core/ler-conta";
 import { Campo } from "@/ui/Campo";
 import { Entrada } from "@/ui/Entrada";
+import { LerDaFoto, type LerFoto } from "./LerDaFoto";
 import type { CamposDaContaEstado } from "./useCamposDaConta";
 
 /**
  * Os dois campos da conta de luz (consumo e valor), iguais no cadastro, nos Ajustes e no acompanhamento. Os rótulos e
  * as ajudas continuam os de cada tela; o estado vem do `useCamposDaConta`, na tela que tem o botão de salvar.
+ *
+ * Em cima, quando a tela passa `lerFoto`, o "Ler da foto da conta", que preenche os campos para a pessoa conferir
+ * (27/11). O mês achado na foto vai para `aoAcharMes`, se a tela tiver mês.
  */
 export function CamposDaConta({
   campos,
   textos,
   className,
+  lerFoto,
+  aoAcharMes,
 }: {
   campos: CamposDaContaEstado;
   textos: { consumo: string; ajudaDoConsumo: string; valor: string; ajudaDoValor?: string };
   className?: string;
+  lerFoto?: LerFoto;
+  aoAcharMes?: (competencia: string) => void;
 }) {
   const { ids, kwh, valor, iluminacao, alertaDoPreco } = campos;
+  const preencher = (numeros: NumerosDaConta) => {
+    if (numeros.kwh !== undefined) kwh.aoMudar(String(numeros.kwh));
+    if (numeros.valor !== undefined) valor.aoMudar(numeros.valor.toFixed(2).replace(".", ","));
+    if (numeros.competencia !== undefined) aoAcharMes?.(numeros.competencia);
+  };
   // O "Confere os dois números?" fica embaixo do valor, mas fala dos dois: o consumo também aponta para ele (T6).
   const alertaDoValor = valor.alerta ?? alertaDoPreco;
   const descreveOPreco = alertaDoPreco && !valor.erro && !valor.alerta ? `${ids.valor}-alerta` : undefined;
   return (
     <div className={className}>
+      {lerFoto && <LerDaFoto ler={lerFoto} aoAchar={preencher} />}
       <Campo rotulo={textos.consumo} id={ids.kwh} ajuda={textos.ajudaDoConsumo} erro={kwh.erro} alerta={kwh.alerta}>
         <Entrada
           id={ids.kwh}
