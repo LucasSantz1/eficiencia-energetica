@@ -27,7 +27,7 @@ import {
 } from "@ee/core";
 import { criarArmazenamentoSeguro } from "@/infraestrutura/armazenamento/armazenamento-local";
 import { dadosSalvaveis, lerCasaNaHidratacao } from "@/infraestrutura/armazenamento/hidratacao";
-import { apagarMissoes } from "@/infraestrutura/armazenamento/missoes";
+import { apagarMissoes } from "@/infraestrutura/armazenamento/missoes-chave";
 import { novoId } from "@/infraestrutura/identificador";
 import { apagarDadosGuardadosOffline } from "@/infraestrutura/offline/servico";
 
