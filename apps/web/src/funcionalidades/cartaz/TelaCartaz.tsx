@@ -46,7 +46,7 @@ export function TelaCartaz() {
         <p className="mt-8 rounded-[var(--radius-cartao)] bg-papel p-5">Sem o preço da luz da sua cidade agora, não dá para montar o cartaz. Tente de novo mais tarde.</p>
       ) : (
         <article aria-label="Prévia do cartaz" data-cartaz className="cartaz mt-8 rounded-[var(--radius-cartao)] border-2 border-tinta bg-papel p-6 text-tinta sm:p-10">
-          <header className="border-b-4 border-tinta pb-4">
+          <header className="border-b-4 border-tinta pb-4 print:pb-3">
             <h2 className="text-[clamp(1.7rem,6vw,2.6rem)] leading-tight font-extrabold tracking-tight">A conta de luz da nossa casa</h2>
             <p className="mt-2 text-xl">
               Cerca de <strong className="numeros text-[1.6em] font-extrabold">{formatarReais(cartaz.contaMes)}</strong> por mês
@@ -59,13 +59,13 @@ export function TelaCartaz() {
           </header>
 
           {cartaz.usos.length > 0 && (
-            <section aria-labelledby="cartaz-custa" className="mt-6">
+            <section aria-labelledby="cartaz-custa" className="mt-6 print:mt-4">
               <h3 id="cartaz-custa" className="text-2xl font-extrabold">
                 Quanto custa
               </h3>
               <ul className="mt-3 divide-y-2 divide-tinta/15">
                 {cartaz.usos.map((u) => (
-                  <li key={u.aparelhoId} className="flex items-baseline justify-between gap-4 py-2.5">
+                  <li key={u.aparelhoId} className="flex items-baseline justify-between gap-4 py-2.5 print:py-1.5">
                     <span className="min-w-0">
                       <span className="block text-xl leading-snug font-bold">{u.nome}</span>
                       <span className="block text-lg text-tinta-suave">{u.uso}</span>
@@ -78,11 +78,11 @@ export function TelaCartaz() {
           )}
 
           {cartaz.combinados.length > 0 && (
-            <section aria-labelledby="cartaz-combinados" className="mt-6">
+            <section aria-labelledby="cartaz-combinados" className="mt-6 print:mt-4">
               <h3 id="cartaz-combinados" className="text-2xl font-extrabold">
                 Nossos combinados
               </h3>
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-3 space-y-3 print:mt-2 print:space-y-2">
                 {cartaz.combinados.map((c) => (
                   <li key={c.dicaId} className="flex items-start gap-3">
                     <span className="mt-1 size-6 shrink-0 rounded-md border-[3px] border-tinta" aria-hidden />
@@ -96,7 +96,7 @@ export function TelaCartaz() {
             </section>
           )}
 
-          <footer className="mt-8 border-t-2 border-tinta/30 pt-3 text-[0.95rem] text-tinta-suave">
+          <footer className="mt-8 print:mt-5 break-inside-avoid border-t-2 border-tinta/30 pt-3 text-[0.95rem] text-tinta-suave">
             <p>
               Estimativa de {hoje}, com o preço do kWh de {formatarReais(cartaz.preco.valor)}
               {cartaz.preco.incluiImpostos ? ", com impostos" : ", sem impostos"}. A conta real muda com impostos e iluminação pública.

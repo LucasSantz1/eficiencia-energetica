@@ -657,12 +657,16 @@ html:has(dialog[open].folha-tela) {
  */
 @page cartaz {
   size: A4 portrait;
-  margin: 14mm;
+  margin: 12mm;
 }
 @media print {
   body:has([data-cartaz]) header:not([data-cartaz] header),
   body:has([data-cartaz]) [role="status"]:not([data-cartaz] *) {
     display: none !important;
+  }
+  /* Letra maior na folha: os tamanhos do cartaz são em rem, então quem cresce é a raiz (só nesta página). */
+  html:has([data-cartaz]) {
+    font-size: 13pt;
   }
   body:has([data-cartaz]) .min-h-dvh {
     min-height: 0;
@@ -677,7 +681,6 @@ html:has(dialog[open].folha-tela) {
     margin: 0 !important;
     border: none !important;
     padding: 0 !important;
-    font-size: 13pt;
   }
 }
 

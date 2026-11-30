@@ -18,7 +18,7 @@ test("do painel: abre o cartaz com a conta, quanto custa cada uso e os combinado
   // O chuveiro é o que mais pesa na casa de exemplo: entra com o custo de um banho.
   const custa = cartaz.getByRole("region", { name: "Quanto custa" });
   await expect(custa.getByRole("listitem").first()).toContainText(/Chuveiro.*1 banho de \d+ minutos.*R\$/);
-  await expect(custa.getByRole("listitem")).toHaveCount(5);
+  await expect(custa.getByRole("listitem")).toHaveCount(4);
   // Combinados: só o que não custa nada.
   const combinados = cartaz.getByRole("region", { name: "Nossos combinados" });
   await expect(combinados.getByRole("listitem").first()).toBeVisible();
@@ -26,11 +26,15 @@ test("do painel: abre o cartaz com a conta, quanto custa cada uso e os combinado
   await expect(page.getByRole("button", { name: "Imprimir cartaz" })).toBeVisible();
 });
 
-test("imprime em uma folha A4, sem o cabeçalho do site nem os botões", async ({ page, context, browserName }) => {
+test("imprime em uma folha A4, sem o cabeçalho do site nem os botões, mesmo com meta e a lista cheia", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium", "page.pdf só existe no Chromium");
-  await semearCasa(context, lerFixture("casa-v2.json"));
+  const casa = lerFixture("casa-v2.json");
+  // Com meta: a folha mais cheia que o cartaz monta (4 aparelhos, 3 combinados, a meta e a nota da Tarifa Social).
+  await semearCasa(context, { ...casa, state: { ...casa.state, metaMensal: 90 } });
   await page.goto("/casa/cartaz");
-  await expect(page.getByRole("article", { name: "Prévia do cartaz" })).toBeVisible();
+  const cartaz = page.getByRole("article", { name: "Prévia do cartaz" });
+  await expect(cartaz.getByText("Nossa meta: pagar até R$ 90,00")).toBeVisible();
+  await expect(cartaz.getByRole("region", { name: "Nossos combinados" }).getByRole("listitem")).toHaveCount(3);
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("button", { name: "Imprimir cartaz" })).toBeHidden();
   await expect(page.getByRole("banner").first()).toBeHidden();

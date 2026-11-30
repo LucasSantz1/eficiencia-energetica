@@ -13,9 +13,9 @@ import type { Dica } from "./dicas";
 import type { Aparelho } from "./tipos";
 
 /** Quantos aparelhos cabem no cartaz com letra grande. Suposição de UX (uma folha A4), não é regra do setor. */
-export const APARELHOS_NO_CARTAZ = 5;
+export const APARELHOS_NO_CARTAZ = 4;
 /** Quantos combinados cabem no cartaz. Suposição de UX, não é regra do setor. */
-export const COMBINADOS_NO_CARTAZ = 4;
+export const COMBINADOS_NO_CARTAZ = 3;
 /** Ligado 20 horas ou mais por dia conta como "o dia todo" (geladeira, roteador): o custo vai por dia. */
 const MINUTOS_DO_DIA_TODO = 20 * 60;
 /** Usado menos de 1 hora por dia (micro-ondas, ferro): o custo vai por 10 minutos, que é o uso de verdade. */
@@ -63,18 +63,20 @@ export function custoDeUmUso(aparelho: Aparelho, preco: PrecoKwh): Pick<UsoDoCar
 export function usosDoCartaz(resumo: Pick<ResumoCasa, "aparelhos">, preco: PrecoKwh): UsoDoCartaz[] {
   return resumo.aparelhos
     .filter((item) => item.valorMes > 0)
+    // Dois ventiladores com o mesmo nome dariam duas linhas iguais: fica o que mais pesa, e a vaga vai para outro.
+    .filter((item, i, todos) => todos.findIndex((outro) => outro.aparelho.nome === item.aparelho.nome) === i)
     .slice(0, APARELHOS_NO_CARTAZ)
     .map(({ aparelho }) => ({ aparelhoId: aparelho.id, nome: aparelho.nome, ...custoDeUmUso(aparelho, preco) }));
 }
 
 /**
- * Os combinados da casa: as dicas do plano que não custam nada; sem plano, as que mais economizam entre as que não
- * custam nada. Comprar aparelho não é combinado de geladeira. Títulos repetidos (duas lâmpadas) saem.
+ * Os combinados da casa: primeiro as dicas do plano que não custam nada, depois as que mais economizam entre as que
+ * não custam nada, até encher a lista. Comprar aparelho não é combinado de geladeira. Títulos repetidos (duas
+ * lâmpadas) saem.
  */
 export function combinadosDoCartaz(dicas: Dica[], plano: string[]): Combinado[] {
   const semCusto = dicas.filter((d) => d.simulavel && d.tipo === "habito");
-  const doPlano = semCusto.filter((d) => plano.includes(d.id));
-  const escolhidas = doPlano.length > 0 ? doPlano : semCusto;
+  const escolhidas = [...semCusto.filter((d) => plano.includes(d.id)), ...semCusto.filter((d) => !plano.includes(d.id))];
   return escolhidas
     .filter((d, i, todas) => todas.findIndex((outra) => outra.titulo === d.titulo) === i)
     .slice(0, COMBINADOS_NO_CARTAZ)

@@ -31,10 +31,16 @@ describe("custoDeUmUso", () => {
 });
 
 describe("usosDoCartaz", () => {
-  it("os que mais pesam primeiro, no máximo 5, sem aparelho que não gasta", () => {
+  it("os que mais pesam primeiro, no máximo 4, sem aparelho que não gasta", () => {
     const aparelhos = Array.from({ length: 7 }, (_, i): Aparelho => ({ ...base, id: `a${i}`, nome: `A${i}`, potenciaW: (i + 1) * 100, minutosPorDia: 120 }));
     const usos = usosDoCartaz(resumirCasa([...aparelhos, { ...base, id: "zero", nome: "Zero" }], { beneficio: "nenhum", ligacao: "monofasica" }, PRECO), PRECO);
-    expect(usos.map((u) => u.nome)).toEqual(["A6", "A5", "A4", "A3", "A2"]);
+    expect(usos.map((u) => u.nome)).toEqual(["A6", "A5", "A4", "A3"]);
+  });
+
+  it("dois aparelhos com o mesmo nome (ventilador do quarto 1 e do 2) viram uma linha só", () => {
+    const ventilador = (id: string): Aparelho => ({ ...base, id, nome: "Ventilador", potenciaW: 100, minutosPorDia: 480 });
+    const usos = usosDoCartaz(resumirCasa([ventilador("v1"), ventilador("v2"), { ...base, id: "tv", nome: "TV", potenciaW: 50, minutosPorDia: 120 }], { beneficio: "nenhum", ligacao: "monofasica" }, PRECO), PRECO);
+    expect(usos.map((u) => u.nome)).toEqual(["Ventilador", "TV"]);
   });
 });
 
@@ -47,8 +53,8 @@ describe("combinadosDoCartaz", () => {
     expect(combinadosDoCartaz(dicas, []).map((c) => c.dicaId)).toEqual(["a", "b", "d"]);
   });
 
-  it("com plano: só as do plano que não custam nada", () => {
-    expect(combinadosDoCartaz(dicas, ["g:nova", "d"]).map((c) => c.dicaId)).toEqual(["d"]);
+  it("com plano: as do plano que não custam nada primeiro, e depois as outras", () => {
+    expect(combinadosDoCartaz(dicas, ["g:nova", "d"]).map((c) => c.dicaId)).toEqual(["d", "a", "b"]);
   });
 
   it("com as dicas de verdade de uma casa com chuveiro, o banho curto entra", () => {
