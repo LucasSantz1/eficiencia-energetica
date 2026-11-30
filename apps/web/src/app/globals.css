@@ -651,6 +651,36 @@ html:has(dialog[open].folha-tela) {
   }
 }
 
+/*
+ * Cartaz para a geladeira (27/11): na impressão, só a folha sai, numa página A4 com o nome "cartaz". O resto da
+ * tela (cabeçalho, avisos, botões) some; a regra geral de impressão acima já deixa tudo preto no branco.
+ */
+@page cartaz {
+  size: A4 portrait;
+  margin: 14mm;
+}
+@media print {
+  body:has([data-cartaz]) header:not([data-cartaz] header),
+  body:has([data-cartaz]) [role="status"]:not([data-cartaz] *) {
+    display: none !important;
+  }
+  body:has([data-cartaz]) .min-h-dvh {
+    min-height: 0;
+    padding: 0;
+  }
+  body:has([data-cartaz]) main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  [data-cartaz] {
+    page: cartaz;
+    margin: 0 !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 13pt;
+  }
+}
+
 /* Com a letra maior (HIS-102), cortar com "..." esconderia metade do nome: o texto quebra a linha (decisão em vigor:
    nomes longos quebram, não truncam) e o nome visível continua batendo com o acessível (axe). Fora das camadas de
    propósito: precisa vencer a utilidade `truncate`, que fica na camada utilities. */
