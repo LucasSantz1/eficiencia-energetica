@@ -39,13 +39,6 @@
   --color-faixa-d: #ec7a1a;
   --color-faixa-e: #d1262e;
 
-  /* Fundos claros dos ícones desenhados (ui/Icone.tsx), um por família. Só enfeite: o contraste do texto não depende deles. */
-  --color-icone-azul: #e3f6ff;
-  --color-icone-lilas: #f1ecff;
-  --color-icone-amarelo: #fff4cf;
-  --color-icone-laranja: #fff0e6;
-  --color-icone-verde: #dcefe6;
-
   --radius-cartao: 1.25rem;
   --radius-controle: 0.875rem;
 }
@@ -353,6 +346,236 @@ html:has(dialog[open].folha-tela) {
 @utility pulo {
   display: inline-block;
   animation: pulo 280ms ease-out;
+}
+
+/*
+ * Ícones de uma cor que animam uma vez ao aparecer na tela (pedido do dono, 30/11; ui/Icone.tsx e ui/entradaDoIcone.ts).
+ * O JavaScript só marca data-entrou; cada animação dura menos de 1,2 s, só com transform, opacity e filter.
+ * --atraso-icone faz os ícones que aparecem juntos entrarem um depois do outro.
+ */
+:root {
+  --folga: var(--color-papel);
+}
+.icone [class^="icone-"] {
+  transform-box: view-box;
+}
+.icone-helice {
+  transform-origin: 32px 26px;
+}
+.icone-porta {
+  transform-origin: 14px 16px;
+}
+.icone-alvo {
+  transform-origin: 30px 34px;
+}
+.icone-fechadura {
+  transform-origin: 32px 42px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icone-fundo:has(> [data-entrou]) {
+    animation: icone-aparecer 420ms var(--ease-chegada) var(--atraso-icone, 0ms) backwards;
+  }
+  .icone[data-entrou] {
+    --inicio: calc(var(--atraso-icone, 0ms) + 120ms);
+  }
+  .icone[data-entrou][data-anim="acender"] {
+    animation: icone-acender 700ms ease-out var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="piscar"] {
+    animation: icone-piscar 600ms steps(1, end) var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="girar"] {
+    animation: icone-girar 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="balancar"] {
+    transform-origin: 50% 10%;
+    animation: icone-balancar 600ms ease-in-out var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="tremer"] {
+    animation: icone-tremer 400ms ease-in-out var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="subir"] {
+    animation: icone-subir 500ms ease-out var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="crescer"] {
+    transform-origin: 50% 100%;
+    animation: icone-crescer 500ms ease-out var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="pular"] {
+    animation: icone-pular 650ms ease-out var(--inicio) backwards;
+  }
+  .icone[data-entrou][data-anim="cair"] {
+    animation: icone-cair 450ms ease-out var(--inicio) backwards;
+  }
+  /* Por partes: a hélice dá duas voltas, a porta aberta fecha, o dardo voa até o alvo, a moeda cai na nota, o arco
+     do cadeado desce e a fechadura gira como uma chave. */
+  .icone[data-entrou] .icone-helice {
+    animation: icone-helice 1100ms cubic-bezier(0.15, 0.7, 0.2, 1) var(--inicio) backwards;
+  }
+  .icone[data-entrou] .icone-porta {
+    animation: icone-porta 900ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--inicio) backwards;
+  }
+  .icone[data-entrou] .icone-dardo {
+    animation: icone-dardo 650ms cubic-bezier(0.3, 0.6, 0.3, 1) var(--inicio) backwards;
+  }
+  .icone[data-entrou] .icone-alvo {
+    animation: icone-impacto 650ms ease-out var(--inicio) backwards;
+  }
+  .icone[data-entrou] .icone-moeda {
+    animation: icone-moeda 650ms cubic-bezier(0.3, 0.7, 0.3, 1) var(--inicio) backwards;
+  }
+  .icone[data-entrou] .icone-arco {
+    animation: icone-arco 800ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--inicio) backwards;
+  }
+  .icone[data-entrou] .icone-fechadura {
+    animation: icone-chave 800ms ease-in-out var(--inicio) backwards;
+  }
+}
+@keyframes icone-aparecer {
+  from {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+}
+@keyframes icone-acender {
+  40% {
+    filter: drop-shadow(0 0 6px currentColor);
+    transform: scale(1.12);
+  }
+}
+@keyframes icone-piscar {
+  20%,
+  60% {
+    opacity: 0.35;
+  }
+  40%,
+  80% {
+    opacity: 1;
+  }
+}
+@keyframes icone-girar {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+@keyframes icone-balancar {
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes icone-tremer {
+  20%,
+  60% {
+    transform: translateX(-3px);
+  }
+  40%,
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes icone-subir {
+  45% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes icone-crescer {
+  0% {
+    transform: scaleY(0.4);
+  }
+  60% {
+    transform: scaleY(1.08);
+  }
+}
+@keyframes icone-pular {
+  30% {
+    transform: translateY(-8px);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes icone-cair {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0.4;
+  }
+  60% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+}
+@keyframes icone-helice {
+  from {
+    transform: rotate(-720deg);
+  }
+}
+@keyframes icone-porta {
+  0%,
+  45% {
+    transform: scaleX(-0.3);
+  }
+  85% {
+    transform: scaleX(1.04);
+  }
+}
+@keyframes icone-dardo {
+  0% {
+    transform: translate(20px, -20px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-2px, 2px);
+  }
+}
+@keyframes icone-impacto {
+  0%,
+  65% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(0.93);
+  }
+}
+@keyframes icone-moeda {
+  0% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(2px);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes icone-arco {
+  0%,
+  45% {
+    transform: translateY(-7px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+@keyframes icone-chave {
+  0%,
+  55% {
+    transform: rotate(-90deg);
+  }
 }
 
 /* Revelar ao rolar a página: começa um pouco abaixo e transparente.

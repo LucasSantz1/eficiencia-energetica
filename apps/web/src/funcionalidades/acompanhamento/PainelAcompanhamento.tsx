@@ -334,7 +334,7 @@ function ConteudoDoPainel({ dados }: { dados: Resumo }) {
                     {/* Os {" "} entre blocos não aparecem na tela (itens flex/bloco), mas separam as palavras no texto
                         visível que o axe junta sem espaço; sem eles, "Banheiro" e "41%" viram uma palavra só. */}
                     <span className="flex items-center gap-2">
-                      <Icone nome={itemDoCatalogo(aparelho.catalogoId)?.icone} className="size-6" />
+                      <Icone nome={itemDoCatalogo(aparelho.catalogoId)?.icone} className="size-6 text-energia" />
                       <span className="min-w-0 flex-1 truncate font-bold">
                         {aparelho.quantidade > 1 && <span className="numeros">{quantidade}</span>}
                         {aparelho.nome}
