@@ -129,7 +129,7 @@ function Contas({ estimativaKwhMes }: { estimativaKwhMes: number }) {
           </Botao>
         </div>
       ) : (
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10">
+        <div>
           <div>
           <Barras
             rotulo="Consumo das contas de luz por mês"
@@ -139,7 +139,7 @@ function Contas({ estimativaKwhMes }: { estimativaKwhMes: number }) {
           />
           <NumerosDasContas contas={historico} estimativaKwhMes={estimativaKwhMes} />
           </div>
-          <div className="mt-6 lg:mt-0">
+          <div className="mt-6">
           <h3 className="font-bold text-tinta-suave">Contas anotadas</h3>
           <ul className="mt-2 divide-y divide-separador border-t border-separador">
             {[...historico].reverse().map((c) => (
@@ -341,7 +341,7 @@ function Relogio({ estimativaKwhDia }: { estimativaKwhDia: number }) {
           </Botao>
         </div>
       ) : (
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10">
+        <div>
           <div>
           <Barras
             rotulo="Consumo por dia entre as leituras do relógio"
@@ -365,7 +365,7 @@ function Relogio({ estimativaKwhDia }: { estimativaKwhDia: number }) {
             <Plus className="size-5" aria-hidden /> Anotar leitura de hoje
           </Botao>
           </div>
-          <div className="mt-6 lg:mt-0">
+          <div className="mt-6">
             <h3 className="font-bold text-tinta-suave">Leituras anotadas</h3>
             {listaDeLeituras}
           </div>

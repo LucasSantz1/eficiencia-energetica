@@ -95,19 +95,25 @@ function ConteudoDoPainel({ dados }: { dados: Resumo }) {
     );
   }
 
-  // No computador (HIS-112, L3): a conta em cima; "Seus cômodos" e, logo abaixo, o "Mês a mês" à esquerda; à direita,
-  // uma coluna lateral com "Quem mais gasta" e a dica, que ocupa as duas linhas (A-112-1: sem isso sobrava um vão de
-  // ~640 px embaixo dos cômodos); a nota embaixo. A ordem do código é a do celular; as áreas só mudam o lugar na tela.
-  // Com o "Confere seus aparelhos?" (HIS-003b), a linha 'aviso' entra logo depois da conta; sem ele, a lista não tem a
-  // linha (sobraria um intervalo vazio). A meta (HIS-104) tem a linha 'meta' logo depois, nas duas listas. As duas listas ficam escritas por inteiro: o Tailwind precisa da classe literal.
+  // No computador (HIS-112, L3; refeito em 30/11, pedido do dono: "uns espaços vazios, muito feio"): a conta em cima;
+  // à esquerda, "Seus cômodos", as dicas e o "Mês a mês", um embaixo do outro; à direita, a coluna lateral ("Quem mais
+  // gasta"), que ocupa essas linhas. Antes o "Mês a mês" ia de ponta a ponta embaixo de tudo, e a
+  // coluna lateral, mais alta que os cômodos, deixava um vão grande à esquerda (e outro sem dicas fora do plano). A
+  // ordem do código é a do celular; as áreas só mudam o lugar na tela. Com o "Confere seus aparelhos?" (HIS-003b), a
+  // linha 'aviso' entra logo depois da conta; sem dicas, a linha 'dicas' sai. As quatro listas ficam escritas por
+  // inteiro: o Tailwind precisa da classe literal.
   const consumoAlto = consumoDaCasaForaDoComum(conta.consumoKwh);
-  const areas = consumoAlto
-    ? "lg:[grid-template-areas:'resumo_resumo'_'aviso_aviso'_'comodos_lado'_'dicas_lado'_'acompanhamento_acompanhamento'_'nota_nota']"
-    : "lg:[grid-template-areas:'resumo_resumo'_'comodos_lado'_'dicas_lado'_'acompanhamento_acompanhamento'_'nota_nota']";
   // As 3 dicas que mais economizam (fora as do plano): no computador preenchem o vão embaixo dos cômodos, ao lado do
   // "Quem mais gasta"; no celular ficam fora, porque o bloco "Melhor dica" já leva para a tela de dicas. Sem link nem
   // botão: a ordem de foco tem de ser igual à do celular (HIS-112, critério 8); o caminho para as dicas é o bloco.
   const maisDicas = dicas.filter((d) => d.simulavel && (d.economiaMes ?? 0) >= 0.5 && !plano.includes(d.id)).slice(0, 3);
+  const areas = consumoAlto
+    ? maisDicas.length > 0
+      ? "lg:[grid-template-areas:'resumo_resumo'_'aviso_aviso'_'comodos_lado'_'dicas_lado'_'acompanhamento_lado'_'nota_nota']"
+      : "lg:[grid-template-areas:'resumo_resumo'_'aviso_aviso'_'comodos_lado'_'acompanhamento_lado'_'nota_nota']"
+    : maisDicas.length > 0
+      ? "lg:[grid-template-areas:'resumo_resumo'_'comodos_lado'_'dicas_lado'_'acompanhamento_lado'_'nota_nota']"
+      : "lg:[grid-template-areas:'resumo_resumo'_'comodos_lado'_'acompanhamento_lado'_'nota_nota']";
   const topo = resumo.aparelhos[0];
   const nomeDoTopo = topo ? `${topo.aparelho.nome}, ${formatarReais(topo.valorMes)} por mês` : undefined;
   return (
@@ -219,12 +225,23 @@ function ConteudoDoPainel({ dados }: { dados: Resumo }) {
             </span>
           </BlocoDeResumo>
         )}
-        {melhor && (
+        {melhor ? (
           <BlocoDeResumo
             icone={<Icone nome="lightbulb" />}
             rotulo="Melhor dica"
             valor={formatarReais(melhor.economiaMes ?? 0)}
             legenda={`a menos por mês: ${melhor.titulo.charAt(0).toLowerCase()}${melhor.titulo.slice(1)}`}
+            href="/casa/dicas"
+            className="surgir [animation-delay:260ms]"
+          />
+        ) : (
+          // Todas as dicas já estão no plano (ou não há dica): o quarto bloco mostra o plano, para a grade não ficar com
+          // um buraco (dono, 30/11).
+          <BlocoDeResumo
+            icone={<Icone nome="lista" />}
+            rotulo="Seu plano"
+            valor={resumoPlano ? formatarReais(Math.max(0, conta.valor - resumoPlano.conta.valor)) : "Sem dicas"}
+            legenda={resumoPlano ? `a menos por mês, com ${plano.length} ${plano.length === 1 ? "dica" : "dicas"}` : "Veja o que dá para fazer"}
             href="/casa/dicas"
             className="surgir [animation-delay:260ms]"
           />
