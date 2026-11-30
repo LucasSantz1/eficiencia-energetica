@@ -1,10 +1,14 @@
 "use client";
 
+import { lazy, Suspense } from "react";
 import type { NumerosDaConta } from "@ee/core/ler-conta";
 import { Campo } from "@/ui/Campo";
 import { Entrada } from "@/ui/Entrada";
-import { LerDaFoto, type LerFoto } from "./LerDaFoto";
+import type { LerFoto } from "./LerDaFoto";
 import type { CamposDaContaEstado } from "./useCamposDaConta";
+
+// O "Ler da foto da conta" só baixa nas telas que o oferecem, quando a folha da conta abre.
+const LerDaFoto = lazy(() => import("./LerDaFoto").then((m) => ({ default: m.LerDaFoto })));
 
 /**
  * Os dois campos da conta de luz (consumo e valor), iguais no cadastro, nos Ajustes e no acompanhamento. Os rótulos e
@@ -37,7 +41,11 @@ export function CamposDaConta({
   const descreveOPreco = alertaDoPreco && !valor.erro && !valor.alerta ? `${ids.valor}-alerta` : undefined;
   return (
     <div className={className}>
-      {lerFoto && <LerDaFoto ler={lerFoto} aoAchar={preencher} />}
+      {lerFoto && (
+        <Suspense fallback={null}>
+          <LerDaFoto ler={lerFoto} aoAchar={preencher} />
+        </Suspense>
+      )}
       <Campo rotulo={textos.consumo} id={ids.kwh} ajuda={textos.ajudaDoConsumo} erro={kwh.erro} alerta={kwh.alerta}>
         <Entrada
           id={ids.kwh}

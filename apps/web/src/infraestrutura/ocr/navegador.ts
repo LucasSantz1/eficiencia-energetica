@@ -8,7 +8,9 @@
  *
  * O worker precisa de WebAssembly: a CSP do /ocr/ tem 'wasm-unsafe-eval' (só lá; next.config.ts).
  */
-export type EtapaDaLeitura = "baixando" | "lendo";
+import type { EtapaDaLeitura } from "./suporte";
+
+export type { EtapaDaLeitura };
 
 /** Foto maior que isto não é foto de conta (ou o celular não aguentaria abrir). */
 export const TAMANHO_MAXIMO_DA_FOTO = 20 * 1024 * 1024;
@@ -26,10 +28,6 @@ export class FotoQueNaoAbre extends Error {
   constructor() {
     super("foto-que-nao-abre");
   }
-}
-
-export function podeLerFoto(): boolean {
-  return typeof window !== "undefined" && typeof WebAssembly === "object" && typeof Worker === "function" && typeof createImageBitmap === "function";
 }
 
 /** Reduz a foto (e já endireita pela orientação da câmera) num canvas, que o tesseract lê direto. */

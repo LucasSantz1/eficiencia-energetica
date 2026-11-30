@@ -78,7 +78,7 @@ export function LerDaFoto({ ler, aoAchar }: { ler: LerFoto; aoAchar: (numeros: N
         }}
       />
       <p id={idDaAjuda} className="mt-2 text-[0.92rem] text-tinta-suave">
-        A foto não sai do seu celular. Na primeira vez, baixa cerca de 4 MB.
+        A foto não sai do seu aparelho. Na primeira vez, baixa cerca de 4 MB.
       </p>
       <div role="status" className="empty:hidden">
         {situacao.tipo === "trabalhando" && (

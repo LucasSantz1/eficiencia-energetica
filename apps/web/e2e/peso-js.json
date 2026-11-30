@@ -1,41 +1,41 @@
 {
-  "medidoNoCommit": "ee6285b",
-  "decisao": "Ícones de uma cor que animam ao aparecer (escolha do dono, 30/11): cerca de +1 kB (gzip) no JS do HTML de cada tela com ícone (5 desenhos por partes no Icone.tsx, o mapa de animações e o observador de entrada). No total com prefetch, +6 kB porque o Turbopack repete o módulo do ícone em cada rota. Medido contra o main do mesmo dia.",
+  "medidoNoCommit": "44da48e",
+  "decisao": "Foto da conta (pedido do dono, 27/11): +1,5 kB (gzip) no JS do HTML de /casa (o exemplo de conta no Anotar conta e a conferência do celular) e até +0,7 kB no cadastro e na Minha casa. A leitura em si (tesseract.js, o motor e o português, uns 4 MB) só baixa quando a pessoa escolhe a foto.",
   "rotas": {
     "/": {
-      "jsDoHtml": 173338,
-      "totalComPrefetch": 209883
+      "jsDoHtml": 173465,
+      "totalComPrefetch": 210649
     },
     "/comecar": {
-      "jsDoHtml": 191108,
-      "totalComPrefetch": 209883
+      "jsDoHtml": 191842,
+      "totalComPrefetch": 210649
     },
     "/casa": {
-      "jsDoHtml": 205681,
-      "totalComPrefetch": 297438
+      "jsDoHtml": 207231,
+      "totalComPrefetch": 300389
     },
     "/casa/comodos": {
-      "jsDoHtml": 192403,
-      "totalComPrefetch": 297438
+      "jsDoHtml": 192536,
+      "totalComPrefetch": 300389
     },
     "/casa/dicas": {
-      "jsDoHtml": 183032,
-      "totalComPrefetch": 297438
+      "jsDoHtml": 183166,
+      "totalComPrefetch": 300389
     },
     "/casa/ajustes": {
-      "jsDoHtml": 192242,
-      "totalComPrefetch": 297438
+      "jsDoHtml": 192887,
+      "totalComPrefetch": 300389
     },
     "/sobre": {
-      "jsDoHtml": 141594,
-      "totalComPrefetch": 177416
+      "jsDoHtml": 141591,
+      "totalComPrefetch": 177540
     },
     "/tarifa-social": {
-      "jsDoHtml": 168047,
-      "totalComPrefetch": 186822
+      "jsDoHtml": 168144,
+      "totalComPrefetch": 186951
     },
     "/casa (com casa)": {
-      "totalComPrefetch": 264412
+      "totalComPrefetch": 266507
     }
   }
 }
