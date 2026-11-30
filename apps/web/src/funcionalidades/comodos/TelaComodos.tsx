@@ -234,7 +234,7 @@ function PainelGeral() {
               <tr key={l.chave} className="surgir" style={{ animationDelay: `${i * 40}ms` }}>
                 <td className="px-4 py-3">
                   <span className="flex items-center gap-2 font-bold">
-                    <Icone nome={itemDoCatalogo(l.catalogoId)?.icone} className="size-6" />
+                    <Icone nome={itemDoCatalogo(l.catalogoId)?.icone} className="size-6 text-energia" />
                     {l.nome}
                   </span>
                   <span className="mt-0.5 block pl-7 text-[0.9rem] text-tinta-suave">{l.porComodo.map((p) => `${nomeComodo(p.comodoId)} (${p.quantidade})`).join(", ")}</span>

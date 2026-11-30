@@ -30,7 +30,7 @@ const CACHES_DESTA_VERSAO = [PAGINAS, ARQUIVOS, DADOS];
 const PAGINAS_DO_SITE = ["/", "/comecar", "/casa", "/casa/comodos", "/casa/dicas", "/casa/ajustes", "/casa/conta-alta", "/casa/antes-de-comprar", "/tarifa-social", "/sobre", "/privacidade", "/termos"];
 const DADOS_INICIAIS = ["/dados/tarifas.json"];
 /** Arquivos sem hash que toda tela usa: o desenho dos ícones (as telas citam por <use href>, que o HTML não lista). */
-const ARQUIVOS_INICIAIS = ["/icones-v1.svg"];
+const ARQUIVOS_INICIAIS = ["/icones-v2.svg"];
 
 /** Celular com 3G fraco: depois disso, a cópia guardada responde (e a rede, se chegar, atualiza a cópia). */
 const TEMPO_MAXIMO_DA_REDE_MS = 4000;
