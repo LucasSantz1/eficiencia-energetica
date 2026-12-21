@@ -6,6 +6,7 @@
   "description": "Regras de negócio compartilhadas entre o site e o futuro app: cálculos de consumo, tarifa, bandeira, Tarifa Social, catálogo de aparelhos e dicas.",
   "exports": {
     ".": "./src/index.ts",
+    "./cartaz": "./src/cartaz.ts",
     "./tarifa-social": "./src/tarifa-social.ts",
     "./conta-alta": "./src/conta-alta.ts",
     "./meta": "./src/meta.ts",

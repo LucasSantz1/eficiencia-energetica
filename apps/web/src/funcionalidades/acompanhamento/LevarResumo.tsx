@@ -1,11 +1,13 @@
 "use client";
 
 import { Share2 } from "lucide-react";
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import type { Dica, ResumoCasa } from "@ee/core";
 import { textoDoResumo } from "@/aplicacao/textoDoResumo";
 import { contarUso } from "@/aplicacao/uso";
 import { Botao } from "@/ui/Botao";
+import { classesDeBotao } from "@/ui/estilosDeBotao";
 
 type Situacao = "parado" | "copiado" | "falhou";
 
@@ -67,6 +69,9 @@ export function LevarResumo({ resumo, proximaDica }: { resumo: Pick<ResumoCasa, 
         >
           Imprimir
         </Botao>
+        <Link href="/casa/cartaz" className={classesDeBotao("secundario")}>
+          Cartaz para a geladeira
+        </Link>
       </div>
       <p role="status" className="mt-3 empty:mt-0">
         {situacao === "copiado" && "Resumo copiado. Agora é só colar na conversa ou no e-mail."}
