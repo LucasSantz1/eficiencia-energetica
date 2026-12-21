@@ -26,6 +26,21 @@ const POLITICA_DE_CONTEUDO = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+/**
+ * Só para /ocr/ (a leitura da foto da conta, 27/11): o worker do tesseract.js compila o motor em WebAssembly, e o
+ * navegador só deixa com 'wasm-unsafe-eval'. Fica só aqui, nos arquivos do motor (servidos pelo próprio site), e não
+ * nas páginas: elas continuam sem poder compilar nada. Sem 'unsafe-eval', sem 'unsafe-inline', sem domínio de fora.
+ * A regra vem depois da geral em `headers()`, e o Next usa a última quando duas mandam o mesmo cabeçalho.
+ */
+const POLITICA_DO_OCR = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 /** Os 7 cabeçalhos de segurança (critério 1; tabela da seguranca na HIS-003a). */
 const CABECALHOS_DE_SEGURANCA = [
   { key: "Content-Security-Policy", value: POLITICA_DE_CONTEUDO },
@@ -52,6 +67,15 @@ const config: NextConfig = {
         // O navegador confere o service worker a cada visita; sem cópia em cache, a versão nova chega logo (HIS-301).
         source: "/sw.js",
         headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }],
+      },
+      {
+        // O motor da leitura da foto: CSP própria (POLITICA_DO_OCR) e cópia guardada por uma semana (só muda com a
+        // versão do tesseract.js; o português fica também no IndexedDB do navegador).
+        source: "/ocr/:arquivo*",
+        headers: [
+          { key: "Content-Security-Policy", value: POLITICA_DO_OCR },
+          { key: "Cache-Control", value: "public, max-age=604800" },
+        ],
       },
       {
         // Os dados da ANEEL mudam no máximo uma vez por dia. Chave diferente: o Next aplica as duas regras.

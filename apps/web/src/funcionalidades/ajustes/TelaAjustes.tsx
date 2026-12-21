@@ -10,6 +10,7 @@ import { useConta } from "@/aplicacao/conta-estado";
 import { useMunicipios } from "@/aplicacao/dados-publicos";
 import { baixarMeusDados } from "@/aplicacao/exportar";
 import { apagarPreferenciaDeLeitura } from "@/aplicacao/leitura";
+import { useLerContaDaFoto } from "@/aplicacao/ler-conta";
 import { apagarMarcasDeOpiniao } from "@/aplicacao/opiniao";
 import { nomeDistribuidora, useResumo } from "@/aplicacao/resumo";
 import { Aviso } from "@/ui/Aviso";
@@ -54,6 +55,7 @@ export function TelaAjustes() {
   // A chave muda só quando a pessoa volta para a tarifa da ANEEL: aí os campos ficam em branco de novo.
   const [chaveDaConta, setChaveDaConta] = useState(0);
   const camposDaConta = useCamposDaConta({ uso: "ajustes", beneficio: residencia?.beneficio, ids: { kwh: "aj-kwh", valor: "aj-valor", iluminacao: "aj-cip" }, inicial: chaveDaConta === 0 ? residencia?.contaReferencia : undefined, chave: chaveDaConta });
+  const lerFoto = useLerContaDaFoto();
   const [contaSalva, setContaSalva] = useState(false);
   const conta = useConta();
   // "Conta e família" só existe quando o site tem conta (sem as variáveis, a seção some, e o atalho também).
@@ -211,6 +213,7 @@ export function TelaAjustes() {
                   className="grid gap-5 sm:grid-cols-2"
                   campos={semAvisoAoMudar(camposDaConta, () => setContaSalva(false))}
                   textos={{ consumo: "Consumo do mês (kWh)", ajudaDoConsumo: "O número 1 do exemplo.", valor: "Total a pagar", ajudaDoValor: "O número 2 do exemplo." }}
+                  lerFoto={lerFoto}
                 />
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   {/* Sempre habilitado (T5): botão desabilitado não diz o que falta. */}

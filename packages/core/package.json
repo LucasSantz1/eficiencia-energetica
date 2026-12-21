@@ -7,6 +7,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./tarifa-social": "./src/tarifa-social.ts",
+    "./ler-conta": "./src/ler-conta.ts",
     "./conta-alta": "./src/conta-alta.ts",
     "./meta": "./src/meta.ts",
     "./reconhecer": "./src/reconhecer.ts"

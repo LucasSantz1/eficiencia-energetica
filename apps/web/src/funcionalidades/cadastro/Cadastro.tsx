@@ -7,6 +7,7 @@ import { agregarAparelhos, COMODOS_PADRAO, consumoMensalDaCasaKwh, distribuidora
 import { useAvisoDaCasaSalva, useCasa, useCasaCarregada } from "@/aplicacao/casa";
 import { pedirConviteDaConta } from "@/aplicacao/convite-da-conta";
 import { useMunicipios, useTarifas } from "@/aplicacao/dados-publicos";
+import { useLerContaDaFoto } from "@/aplicacao/ler-conta";
 import { nomeDistribuidora } from "@/aplicacao/resumo";
 import { contarUso } from "@/aplicacao/uso";
 import { BlocoIluminacao } from "@/ui/aparelho/BlocoIluminacao";
@@ -64,6 +65,7 @@ export function Cadastro() {
   const [visao, setVisao] = useState<"comodos" | "geral">("comodos");
   const [seletorPara, setSeletorPara] = useState<string>();
   const camposDaConta = useCamposDaConta({ uso: "cadastro", beneficio, ids: { kwh: "conta-kwh", valor: "conta-valor" } });
+  const lerFoto = useLerContaDaFoto();
   const [recomecar, setRecomecar] = useState(false);
   // Enquanto o painel abre, continua mostrando o último passo (e não "você já cadastrou").
   const [concluindo, setConcluindo] = useState(false);
@@ -534,6 +536,7 @@ export function Cadastro() {
             className="mt-6 space-y-5"
             campos={camposDaConta}
             textos={{ consumo: "Consumo do mês (kWh)", ajudaDoConsumo: "É o número 1 do exemplo.", valor: "Total a pagar", ajudaDoValor: "É o número 2 do exemplo." }}
+            lerFoto={lerFoto}
           />
           <div className="mt-8 flex flex-col gap-3">
             {/* Sempre habilitado (T5): botão desabilitado não diz o que falta. */}

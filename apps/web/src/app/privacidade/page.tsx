@@ -33,6 +33,11 @@ export default function Privacidade() {
           O botão &quot;Ouvir&quot; lê a tela com a voz do próprio aparelho. O texto não sai dele: se o aparelho só tem voz pela internet, o botão não
           aparece.
         </p>
+        <p>
+          &quot;Ler da foto da conta&quot; lê a foto no próprio aparelho, e a foto não é enviada a ninguém. Só os números (consumo, valor e mês) vão para
+          os campos, para você conferir. Para ler, o site guarda no navegador um dicionário de português, igual para todo mundo, que sai com &quot;Apagar
+          todos os meus dados&quot;.
+        </p>
       </section>
 
       <section aria-labelledby="contagem">

@@ -28,6 +28,7 @@ import {
 import { criarArmazenamentoSeguro } from "@/infraestrutura/armazenamento/armazenamento-local";
 import { dadosSalvaveis, lerCasaNaHidratacao } from "@/infraestrutura/armazenamento/hidratacao";
 import { novoId } from "@/infraestrutura/identificador";
+import { apagarDicionarioDaLeitura } from "@/infraestrutura/ocr/limpeza";
 import { apagarDadosGuardadosOffline } from "@/infraestrutura/offline/servico";
 
 /** O formato da casa salva mora no domínio (`DadosCasa` em `@ee/core`), junto do leitor que o confere. */
@@ -226,6 +227,8 @@ export const useCasa = create<EstadoDaCasa>()(
         armazenamento.liberarGravacao();
         // As cópias de /dados do modo sem internet dizem o estado da cidade: saem junto (HIS-301).
         apagarDadosGuardadosOffline();
+        // O dicionário da leitura da foto da conta (IndexedDB): sai junto (B3 da seguranca).
+        apagarDicionarioDaLeitura();
       },
       dispensarAvisoDaCasaSalva: () => set({ avisoDaCasaSalva: undefined }),
       trocarPelaCasaDaConta: (bruto) => {
